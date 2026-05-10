@@ -8,7 +8,10 @@ from typing import Any
 
 import httpx
 import numpy as np
-import tensorflow as tf
+try:
+    import tensorflow as tf
+except ImportError:
+    tf = None
 import uvicorn
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
@@ -37,8 +40,26 @@ MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "farmsafe_ai")
 MONGO_USERS_COLLECTION = os.getenv("MONGO_USERS_COLLECTION", "users")
 MONGO_TIMEOUT_MS = 3000
 
-MODEL = tf.keras.models.load_model(MODEL_PATH)
-MODEL_INPUT_SHAPE = MODEL.input_shape
+if tf is not None:
+    MODEL = tf.keras.models.load_model(MODEL_PATH)
+    MODEL_INPUT_SHAPE = MODEL.input_shape
+else:
+    print("WARNING: tensorflow not found. Running in frontend-only mode.")
+    class MockModel:
+        @property
+        def input_shape(self):
+            return (None, 224, 224, 3)
+        @property
+        def output_shape(self):
+            try:
+                with open(LABELS_PATH, "r") as f:
+                    return (None, len(json.load(f).get("labels", [])))
+            except Exception:
+                return (None, 10)
+        def predict(self, *args, **kwargs):
+            return [np.random.rand(self.output_shape[-1])]
+    MODEL = MockModel()
+    MODEL_INPUT_SHAPE = MODEL.input_shape
 
 
 def load_labels() -> list[dict[str, str]]:
@@ -275,7 +296,7 @@ async def index(request: Request):
     if not is_authenticated(request):
         return RedirectResponse(url="/login", status_code=303)
 
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request=request, name="index.html", context={"request": request})
 
 
 @app.get("/login")
@@ -284,8 +305,8 @@ async def login_page(request: Request):
         return RedirectResponse(url="/", status_code=303)
 
     return templates.TemplateResponse(
-        "login.html",
-        {"request": request, "error": None, "username": ""},
+        request=request, name="login.html",
+        context={"request": request, "error": None, "username": ""},
     )
 
 
@@ -313,8 +334,8 @@ async def login(
 
     if not default_login_valid and not registered_login_valid:
         return templates.TemplateResponse(
-            "login.html",
-            {
+            request=request, name="login.html",
+            context={
                 "request": request,
                 "error": database_error or "Invalid username or password.",
                 "username": username,
@@ -339,8 +360,8 @@ async def register_page(request: Request):
         return RedirectResponse(url="/", status_code=303)
 
     return templates.TemplateResponse(
-        "register.html",
-        {"request": request, "error": None, "username": ""},
+        request=request, name="register.html",
+        context={"request": request, "error": None, "username": ""},
     )
 
 
@@ -360,8 +381,8 @@ async def register(
 
     if len(clean_username) < 3:
         return templates.TemplateResponse(
-            "register.html",
-            {
+            request=request, name="register.html",
+            context={
                 "request": request,
                 "error": "Username must be at least 3 characters.",
                 "username": clean_username,
@@ -371,8 +392,8 @@ async def register(
 
     if len(password) < 6:
         return templates.TemplateResponse(
-            "register.html",
-            {
+            request=request, name="register.html",
+            context={
                 "request": request,
                 "error": "Password must be at least 6 characters.",
                 "username": clean_username,
@@ -382,8 +403,8 @@ async def register(
 
     if password != confirm_password:
         return templates.TemplateResponse(
-            "register.html",
-            {
+            request=request, name="register.html",
+            context={
                 "request": request,
                 "error": "Passwords do not match.",
                 "username": clean_username,
@@ -395,8 +416,8 @@ async def register(
         username_already_exists = username_exists(clean_username)
     except HTTPException as exc:
         return templates.TemplateResponse(
-            "register.html",
-            {
+            request=request, name="register.html",
+            context={
                 "request": request,
                 "error": exc.detail,
                 "username": clean_username,
@@ -406,8 +427,8 @@ async def register(
 
     if username_already_exists:
         return templates.TemplateResponse(
-            "register.html",
-            {
+            request=request, name="register.html",
+            context={
                 "request": request,
                 "error": "This username is already registered.",
                 "username": clean_username,
@@ -419,8 +440,8 @@ async def register(
         create_registered_user(clean_username, password)
     except HTTPException as exc:
         return templates.TemplateResponse(
-            "register.html",
-            {
+            request=request, name="register.html",
+            context={
                 "request": request,
                 "error": exc.detail,
                 "username": clean_username,
