@@ -1,0 +1,14 @@
+{
+  "labels": [
+    { "label": "apple_scab", "plant": "Apple", "disease": "Apple Scab" },
+    { "label": "apple_black_rot", "plant": "Apple", "disease": "Black Rot" },
+    { "label": "corn_rust", "plant": "Corn", "disease": "Common Rust" },
+    { "label": "potato_early_blight", "plant": "Potato", "disease": "Early Blight" },
+    { "label": "potato_late_blight", "plant": "Potato", "disease": "Late Blight" },
+    { "label": "tomato_bacterial_spot", "plant": "Tomato", "disease": "Bacterial Spot" },
+    { "label": "tomato_early_blight", "plant": "Tomato", "disease": "Early Blight" },
+    { "label": "tomato_late_blight", "plant": "Tomato", "disease": "Late Blight" },
+    { "label": "tomato_leaf_mold", "plant": "Tomato", "disease": "Leaf Mold" },
+    { "label": "healthy", "plant": "Unknown", "disease": "Healthy" }
+  ]
+}

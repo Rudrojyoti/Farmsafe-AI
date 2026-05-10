@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriTech: Disease & Weather System</title>
+    
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    
+
+    <div class="bg-overlay"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-seedling" ></i> Farmsafe AI
+            <br>
+            <br>
+        </div>
+        </nav>
+        <nav>
+        <div class="nav-links">
+            <button class="nav-btn" onclick="showSection('features')">
+                <i class="fas fa-star"></i> Key Features
+            </button>
+            <button class="nav-btn active" onclick="showSection('disease')">
+                <i class="fas fa-stethoscope"></i> Disease Doctor
+            </button>
+            <button class="nav-btn" onclick="showSection('weather')">
+                <i class="fas fa-cloud-sun"></i> Weather Forecast
+            </button>
+            <a class="nav-btn logout-link" href="/logout">
+                <i class="fas fa-right-from-bracket"></i> Logout
+            </a>
+            
+        </div>
+        
+    </nav>
+
+    <main class="container">
+        
+        <div id="disease-section" class="fade-in">
+            <div class="glass-card main-card">
+                <div class="card-header">
+                    <h2>Plant Disease Expert</h2>
+                    <p>Upload a photo of your leaf to get an instant diagnosis.</p>
+                </div>
+
+                <div class="upload-zone">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="imageUpload" accept="image/*" hidden>
+                        <label for="imageUpload" class="upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Click to Upload Leaf Image</span>
+                        </label>
+                    </div>
+
+                    <div class="preview-box">
+                        <img id="uploadedImage" src="#" alt="Leaf Preview" style="display:none;">
+                    </div>
+
+                    <button id="predictButton" class="action-btn">
+                        Analyze Plant <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <div id="result" class="result-box" style="display:none;">
+                    <div class="result-header">
+                        <i class="fas fa-clipboard-check"></i> Analysis Report
+                    </div>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="label">Status</span>
+                            <span id="plantName" class="value">--</span>
+                        </div>
+                        <div class="result-item highlight">
+                            <span class="label">Disease Detected</span>
+                            <span id="diseaseName" class="value danger">--</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Confidence</span>
+                            <span id="confidence" class="value">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="features-section" class="fade-in" style="display:none;">
+            <div class="glass-card features-card-full">
+                <div class="card-header">
+                    <h2><i class="fas fa-star"></i> Why Choose AgriTech AI?</h2>
+                    <p>Powerful technology built for modern farming.</p>
+                </div>
+                
+                <ul class="feature-list">
+                    <li>
+                        <div class="icon-box"><i class="fas fa-robot"></i></div>
+                        <div class="text-box">
+                            <strong>AI Disease Detection</strong>
+                            <small>Advanced Deep Learning Model</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon-box"><i class="fas fa-cloud-sun-rain"></i></div>
+                        <div class="text-box">
+                            <strong>Weather Forecasting</strong>
+                            <small>Real-time farm updates</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon-box"><i class="fas fa-bolt"></i></div>
+                        <div class="text-box">
+                            <strong>Instant Result</strong>
+                            <small>Diagnosis in seconds</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon-box"><i class="fas fa-leaf"></i></div>
+                        <div class="text-box">
+                            <strong>50+ Disease Prediction</strong>
+                            <small>Covers major crop types</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon-box"><i class="fas fa-file-medical-alt"></i></div>
+                        <div class="text-box">
+                            <strong>Detailed Reports</strong>
+                            <small>Status & confidence scores</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon-box"><i class="fas fa-clock"></i></div>
+                        <div class="text-box">
+                            <strong>24/7 Available</strong>
+                            <small>Access anytime, anywhere</small>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="weather-section" class="fade-in" style="display:none;">
+            <div class="glass-card weather-card-main">
+                <div class="card-header">
+                    <h2>Live Weather Intelligence</h2>
+                    <p>Plan your farming with real-time accuracy.</p>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="cityInput" placeholder="Enter City (e.g., Kolkata)">
+                    <button onclick="searchWeather()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <div id="weatherResult" class="weather-dashboard" style="display:none;">
+                    
+                    <div class="weather-hero">
+                        <div class="location-date">
+                            <h1 id="cityName">New York</h1>
+                            <p id="currentDate">Monday, 12 Jan</p>
+                        </div>
+                        <div class="temp-display">
+                            <h1 id="temperature">24°C</h1>
+                            <div class="weather-state">
+                                <i id="weatherIcon" class="fas fa-sun"></i>
+                                <span id="description">Sunny</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="weather-grid">
+                        <div class="weather-item">
+                            <i class="fas fa-tint"></i>
+                            <div>
+                                <span id="humidity">--</span>
+                                <small>Humidity</small>
+                            </div>
+                        </div>
+                        <div class="weather-item">
+                            <i class="fas fa-wind"></i>
+                            <div>
+                                <span id="windSpeed">--</span>
+                                <small>Wind</small>
+                            </div>
+                        </div>
+                        <div class="weather-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <div>
+                                <span id="pressure">--</span>
+                                <small>Pressure</small>
+                            </div>
+                        </div>
+                        <div class="weather-item">
+                            <i class="fas fa-eye"></i>
+                            <div>
+                                <span id="visibility">--</span>
+                                <small>Visibility</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+    </main>
+    
+
+    <footer>
+        <p>&copy; 2025 Smart Agriculture System</p>
+    </footer>
+
+    <script src="/static/js/weather.js"></script>
+    <script src="/static/js/script.js"></script>
+
+    <script>
+        function showSection(sectionId) {
+            // 1. Hide ALL sections
+            document.getElementById('disease-section').style.display = 'none';
+            document.getElementById('weather-section').style.display = 'none';
+            document.getElementById('features-section').style.display = 'none';
+            
+            // 2. Show the SELECTED section
+            document.getElementById(sectionId + '-section').style.display = 'block';
+            
+            // 3. Update Navbar Buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (event && event.currentTarget && event.currentTarget.classList.contains('nav-btn')) {
+                event.currentTarget.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

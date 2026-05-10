@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Farmsafe AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-page">
+    <div class="bg-overlay"></div>
+
+    <main class="login-shell">
+        <section class="login-card glass-card fade-in">
+            <div class="login-brand">
+                <i class="fas fa-seedling"></i>
+                <span>Farmsafe AI</span>
+            </div>
+
+            <div class="card-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to access crop disease detection and live weather tools.</p>
+            </div>
+
+            <div
+                id="loginError"
+                class="login-error"
+                role="alert"
+                {% if not error %}hidden{% endif %}
+            >
+                <i class="fas fa-circle-exclamation"></i>
+                <span>{{ error or "" }}</span>
+            </div>
+            
+            <form id="loginForm" class="login-form" action="/login" method="post">
+                <label for="username">Username</label>
+                <div class="login-input">
+                    <i class="fas fa-user"></i>
+                    <input
+                        id="username"
+                        name="username"
+                        type="text"
+                        value="{{ username }}"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <label for="password">Password</label>
+                <div class="login-input">
+                    <i class="fas fa-lock"></i>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button class="action-btn login-btn" type="submit">
+                    Login <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <p class="login-hint">Default local login: admin / farmsafe123</p>
+            <p class="login-hint">
+                New to Farmsafe AI?
+                <a id="registerLink" href="/register">Create an account</a>
+            </p>
+        </section>
+    </main>
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>

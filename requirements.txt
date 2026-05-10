@@ -1,0 +1,9 @@
+fastapi
+httpx
+jinja2
+numpy
+pillow
+python-multipart
+pymongo
+tensorflow
+uvicorn

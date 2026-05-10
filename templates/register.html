@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Farmsafe AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-page">
+    <div class="bg-overlay"></div>
+
+    <main class="login-shell">
+        <section class="login-card glass-card fade-in">
+            <div class="login-brand">
+                <i class="fas fa-seedling"></i>
+                <span>Farmsafe AI</span>
+            </div>
+
+            <div class="card-header">
+                <h2>Create Account</h2>
+                <p>Register to start using crop diagnosis and weather intelligence.</p>
+            </div>
+
+            <form class="login-form" action="/register" method="post">
+                <label for="username">Username</label>
+                <div class="login-input">
+                    <i class="fas fa-user"></i>
+                    <input
+                        id="username"
+                        name="username"
+                        type="text"
+                        value="   "
+                        autocomplete="username"
+                        minlength="3"
+                        required
+                    >
+                </div>
+
+                <label for="password">Password</label>
+                <div class="login-input">
+                    <i class="fas fa-lock"></i>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        autocomplete="new-password"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <label for="confirm_password">Confirm Password</label>
+                <div class="login-input">
+                    <i class="fas fa-shield-alt"></i>
+                    <input
+                        id="confirm_password"
+                        name="confirm_password"
+                        type="password"
+                        autocomplete="new-password"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <button class="action-btn login-btn" type="submit">
+                    Register <i class="fas fa-user-plus"></i>
+                </button>
+            </form>
+
+            <p class="login-hint">
+                Already have an account?
+                <a id="loginLink" href="/login">Login here</a>
+            </p>
+        </section>
+    </main>
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>
